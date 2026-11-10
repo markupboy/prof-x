@@ -116,7 +116,13 @@ none → no section.
 
 ## Next step
 
-State the output paths (project-relative). Remind the user the ANSWERS file is theirs to post
+**As a pipeline worker** (launched by `/fetch-pr-review`, per the shared pipeline rules): skip
+the hand-off below. Return `artifact` = the REQUIREMENTS path (`none` when every verdict was
+push back), `extra-artifacts` = the ANSWERS path, `recommendation` = `execute` (small,
+mechanical change set) or `plan` (substantial), and `lessons` = `yes` when a `## Lessons`
+section was written, else `no`.
+
+Otherwise, state the output paths (project-relative). Remind the user the ANSWERS file is theirs to post
 manually once the fixes land. Then hand off by the size of the accepted change set, leading with
 your recommendation but giving both options as single copy-pasteable launch commands
 (vendor-agnostic — `claude` below is only the example):

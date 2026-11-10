@@ -12,12 +12,15 @@ allowed-tools:
   - Grep
   - Glob
   - Bash
+  - Agent
   - AskUserQuestion
 ---
 
 # Ticket Fetcher
 
 **Fetch only** — no analysis, requirements, or planning. Output is a self-contained `.TICKET.md`.
+Once it's written, the later phases run as isolated subagents (see [Continue](#continue)) unless
+the input says `fetch only` / `--no-chain`, or carries a `Chain: no` line.
 
 ## Source & access
 
@@ -61,13 +64,13 @@ user to install it, then re-run.
 6. **Download attachments** — if the ticket carries attachments, inline images, external linked
    assets, or design-tool links, read [attachments.md](attachments.md) first, then download into
    the output directory; warn on any that fail.
-7. **Print the result** — project-relative paths and the next-step line (see Next step).
+7. **Print the result** — project-relative paths, then [Continue](#continue).
 
 ## Multiple tickets
 
 The input may list several tickets — before picking slugs and directories, read
 [multiple-tickets.md](multiple-tickets.md): it governs grouping into shared directories, the
-`## Ticket set` section, and per-ticket launch commands.
+`## Ticket set` section, and the per-ticket order of the continuation.
 
 ## Ticket file structure
 
@@ -143,23 +146,51 @@ entry templates — lives in [attachments.md](attachments.md). Three rules alway
 - **Do not** modify the ticket in its tracker — fetching is **read-only** (no comments, transitions,
   edits, worklogs).
 - The only files you create: the `.TICKET.md`, its attachments, and any linked docs you fetched.
+- These boundaries bind the fetch itself; later phases are workers that follow their own skills.
 
-## Next step
+## Continue
 
-State clearly when done, using **project-relative paths** (never absolute): the output directory,
-the ticket file, and any attachments. If any attachment could not be downloaded, **first emit a
-clear warning** listing each missing `attachment-<N>.<ext>` and its source URL, instructing the user
-to download it and save it under that exact name so the embeds resolve. Then hand off the next
-phase as a **single copy-pasteable launch command** — session name and prompt combined, so one paste
-starts the session. Use the launch syntax of the agent tool in use (vendor-agnostic — `claude` below
-is only the example), naming the session `refine-<slug>`:
+State clearly when the fetch is done, using **project-relative paths** (never absolute): the
+output directory, the ticket file, and any attachments. If any attachment could not be
+downloaded, **first emit a clear warning** listing each missing `attachment-<N>.<ext>` and its
+source URL, instructing the user to download it and save it under that exact name so the embeds
+resolve. The chain still runs.
+
+### Chain (default)
+
+Unless the input says `fetch only` / `--no-chain` or carries `Chain: no`, you now become the
+thin parent of [../implement/pipeline.md](../implement/pipeline.md) — read it and follow it. No
+`/clear`, no pasted launch commands. Hops, each a new isolated worker, serial:
+
+| Hop | `<skill-name>` | Input | Expected artifact |
+| --- | --- | --- | --- |
+| Refine | `refine-ticket` | the `.TICKET.md` | `*.REQUIREMENTS.md` |
+| Plan | `create-implementation-plan` | that `.REQUIREMENTS.md` | `*.PLAN.md` |
+| Gate | — | plan gate from pipeline.md | user's yes/no |
+| Execute | `execute-plan` | that `.PLAN.md` | (code) |
+
+`review-ticket` is not part of this chain; `/implement` owns it.
+
+With several tickets, run the hops for one ticket at a time, in the suggested execution order
+from [multiple-tickets.md](multiple-tickets.md); each ticket gets its own plan gate. If a ticket's
+chain stops (failure or a declined gate), ask whether to continue with the next ticket.
+
+When execute finishes, report its status and the validation it ran. No commit, branch, or PR
+unless the user asks.
+
+### No chain / no isolation
+
+When chaining is off, or the harness can't isolate subagents, hand off the next phase as a
+**single copy-pasteable launch command** — session name and prompt combined, so one paste
+starts the session. Use the launch syntax of the agent tool in use (vendor-agnostic — `claude`
+below is only the example), naming the session `refine-<slug>`:
 
 ```
 claude --name refine-<slug> "/refine-ticket <output-dir>/<id>-<slug>.TICKET.md"
 ```
 
-Then offer the alternative — clearing the current session instead (vendor-agnostic — `/clear` below
-is only the example; use the clear command of the agent tool in use):
+Then offer the alternative — clearing the current session instead (vendor-agnostic — `/clear`
+below is only the example; use the clear command of the agent tool in use):
 
 OR /clear and run:
 
@@ -167,5 +198,7 @@ OR /clear and run:
 /refine-ticket <output-dir>/<id>-<slug>.TICKET.md
 ```
 
-To run review → refine → plan → execute as isolated hops instead, `/implement` on the ticket URL
-or this `.TICKET.md`.
+With several tickets, emit one command per ticket, in the suggested execution order.
+
+To run review → refine → plan → execute as isolated hops including the review step, `/implement`
+on the ticket URL or this `.TICKET.md`.

@@ -24,5 +24,6 @@ refine/plan session loading one ticket sees the whole picture:
   the user whether the newcomer is a finding from testing that work — trackers rarely record this;
   note the answer as confirmed outside the tracker.
 
-In Related tickets, members also link their local file. The next-step block emits one launch
-command per ticket, in the suggested execution order (shared directory in the path).
+In Related tickets, members also link their local file. The continuation runs one
+ticket at a time in the suggested execution order (shared directory in the path); with chaining
+off, it emits one launch command per ticket in that order.

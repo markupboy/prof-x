@@ -4,6 +4,13 @@
 
 ### Changed
 
+- `/fetch-ticket` and `/fetch-pr-review` now continue after the fetch by launching the later
+  phases as isolated subagents, serially, instead of asking you to `/clear` and paste a launch
+  command. `/fetch-ticket` runs refine → plan → approval gate → execute-plan;
+  `/fetch-pr-review` runs refine-pr-review → execute directly or plan first (your call) →
+  execute. Add `fetch only` (or `--no-chain`) to stop after the file; the old launch-command
+  hand-off remains the fallback when the harness can't isolate subagents. The orchestration
+  rules are shared with `/implement` in `skills/implement/pipeline.md`.
 - `/pr-review` now covers both review depths: under 400 changed lines it runs a light
   pass (local text, suggested pasteable comments, no file); 400 or more runs the full
   toolkit-backed review saved to `pr_reviews/`. `/pr-review light`, `full`, or `pedantic`

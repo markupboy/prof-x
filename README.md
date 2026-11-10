@@ -13,12 +13,12 @@ consistent agent behavior.
 | Skill              | Mode                    | What it does                                                                           |
 | ------------------ | ----------------------- | -------------------------------------------------------------------------------------- |
 | `/spec`            | Principal engineer      | Interrogate intent across five phases, then file a backlog-ready Linear issue          |
-| `/fetch-ticket`    | Intake                  | Fetch tracker tickets into self-contained `.TICKET.md` files; fetch only, no analysis  |
+| `/fetch-ticket`    | Intake                  | Fetch tracker tickets into self-contained `.TICKET.md` files, then continue as isolated subagents (`fetch only` stops after the file) |
 | `/review-ticket`   | Pre-pickup triage       | Compare a ticket (or set) against the codebase and save high-cost questions before work starts |
 | `/refine-ticket`   | Principal engineer      | Grill a ticket or idea into a verified REQUIREMENTS document — the what, not the how   |
 | `/create-implementation-plan` | Staff engineer | Turn REQUIREMENTS into a structured PLAN.md a fresh session can execute                |
 | `/execute-plan`    | Implementer             | Apply a PLAN.md in a clean session — plan only, then project validation                |
-| `/implement`       | Orchestrator            | Isolated hops: fetch → review → refine → plan, pause, then execute-plan                |
+| `/implement`       | Orchestrator            | Isolated hops: fetch → review → refine → plan, pause, then execute-plan (shared rules in `implement/pipeline.md`) |
 | `/diagnose`        | Support engineer        | Validate a Linear support ticket against the code, replicate with you if needed, then plan the fix for approval and execute it |
 | `/start-vibing`    | Staff engineer          | Idea → running app on the canonical stack, with one feature working end to end          |
 | `/plan-prod-review` | CPO / staff PM          | Evaluate the problem, align on the outcome, prep for breakdown and handoff             |
@@ -26,7 +26,7 @@ consistent agent behavior.
 | `/review`          | Paranoid staff engineer | Find the bugs that pass CI but blow up in production. Not a style nitpick pass         |
 | `/pr-review`       | Paranoid staff engineer | Review a PR or branch, never posting. Under 400 changed lines: a light local pass with pasteable comments. 400+: a full, ticket-aware review saved to `pr_reviews/`. Force a depth with `light`, `full`, or `pedantic` |
 | `/draft-pr-review` | Pair reviewer           | Turn light `/pr-review` output or a saved full `/pr-review` file into a pending GitHub review with inline comments, a summary, and a suggested verdict; never submits |
-| `/fetch-pr-review` | Review secretary        | Capture every comment on a PR URL into a self-contained `.PR-REVIEW.md`; fetch only, no triage or replies |
+| `/fetch-pr-review` | Review secretary        | Capture every comment on a PR URL into a self-contained `.PR-REVIEW.md`, then triage and fix as isolated subagents (`fetch only` stops after the file); never posts to the PR |
 | `/refine-pr-review` | Author's advocate      | Triage a fetched PR-REVIEW file with the user, draft replies, and write REQUIREMENTS for accepted changes |
 | `/pr-feedback`     | Author's advocate       | Validate a GitHub PR review thread against the code, then PROCEED, CLARIFY, or PUSH BACK — replies to the thread only with explicit permission |
 | `/dependency-bumps` | Dependency steward     | Triage open Renovate / Dependabot PRs against how the repo uses each dependency, then merge the safe ones in sequence on green CI |

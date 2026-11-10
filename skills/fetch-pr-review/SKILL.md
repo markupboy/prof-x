@@ -13,6 +13,7 @@ allowed-tools:
   - Grep
   - Glob
   - Bash
+  - Agent
   - AskUserQuestion
 ---
 
@@ -20,7 +21,8 @@ allowed-tools:
 
 **Fetch only** — capture the review feedback left on a pull request; never fix code, reply, or
 judge the comments. Output is a self-contained `.PR-REVIEW.md` a fresh session can pick up and act
-on (e.g. via `/refine-pr-review`).
+on. Once it's written, the later phases run as isolated subagents (see [Continue](#continue))
+unless the input says `fetch only` / `--no-chain`, or carries a `Chain: no` line.
 
 ## Source & access
 
@@ -64,7 +66,7 @@ an answer.
    `1234-some-task.PR-REVIEW.md`). If it already exists and this is a new review round, write
    `<slug>.PR-REVIEW-2.md`, `-3`, … — **never overwrite**; history per round is kept on purpose.
 6. **Write the document** (see structure below).
-7. **Print the result** — project-relative paths and the next-step line.
+7. **Print the result** — project-relative paths, then [Continue](#continue).
 
 ## Status flags
 
@@ -111,21 +113,58 @@ never alter or translate them.
   approvals, or edits.
 - **Do not** fix, analyze, or triage the feedback — capture and flag only.
 - The only files you create: the `.PR-REVIEW.md` (and its planning directory if new).
+- These boundaries bind the fetch itself; later phases are workers that follow their own skills.
 
-## Next step
+## Continue
 
-State clearly when done, using **project-relative paths**. List any thread whose status needed a
-user decision and how it was marked. Then hand off the next phase as a
-**single copy-pasteable launch command** — session name and prompt combined, so one paste starts the
-session. Use the launch syntax of the agent tool in use (vendor-agnostic — `claude` below is only
-the example), naming the session `refine-pr-<slug>`:
+State clearly when the fetch is done, using **project-relative paths**. List any thread whose
+status needed a user decision and how it was marked.
+
+### Chain (default)
+
+Unless the input says `fetch only` / `--no-chain` or carries `Chain: no`, you now become the
+thin parent of [../implement/pipeline.md](../implement/pipeline.md) — read it and follow it. No
+`/clear`, no pasted launch commands. Hops, each a new isolated worker, serial:
+
+| Hop | Worker task | Input | Expected artifact |
+| --- | --- | --- | --- |
+| Refine | skill `refine-pr-review` | the `.PR-REVIEW.md` | `artifact`: `*.PR-REVIEW.REQUIREMENTS.md`, or `none` when every verdict is push back; `extra-artifacts`: the `.ANSWERS.md`; also return `recommendation: execute \| plan` and `lessons: yes \| no` |
+| Plan | skill `create-implementation-plan` | that `.REQUIREMENTS.md` | `*.PLAN.md` |
+| Gate | — | plan gate from pipeline.md | user's yes/no |
+| Execute | skill `execute-plan` | that `.PLAN.md` | (code) |
+| Execute directly | task: "Apply `<path>.PR-REVIEW.REQUIREMENTS.md`, then run the project's validation (lint, tests, build). No commit, branch, or PR." | that `.REQUIREMENTS.md` | (code; return the validation result) |
+
+Refine is an interactive per-comment triage, so it follows the grilling and resume rules in
+pipeline.md.
+
+After refine:
+
+- `artifact: none` → stop. Report the ANSWERS path; there is nothing to plan or execute.
+- Otherwise tell the user the worker's `recommendation` and ask: **execute directly**, **plan
+  first**, or **stop**. Never pick for them.
+  - *Plan first* → Plan → Gate → Execute.
+  - *Execute directly* → Execute directly. It needs no plan, so no plan gate; asking at this
+    choice is the approval.
+
+When execution finishes, report its status and the validation it ran. Then remind the user the
+ANSWERS file is theirs to post manually once the fixes land — nothing is posted to the PR. If
+refine returned `lessons: yes` and `/self-improve` is installed, offer
+`/self-improve Persist the lessons listed under Lessons in <path>.PR-REVIEW.ANSWERS.md` and
+run it only on their yes. No commit, branch, or PR unless the user asks.
+
+### No chain / no isolation
+
+When chaining is off, or the harness can't isolate subagents, hand off the next phase as a
+**single copy-pasteable launch command** — session name and prompt combined, so one paste starts
+the session. Use the launch syntax of the agent tool in use (vendor-agnostic — `claude` below is
+only the example), naming the session `refine-pr-<slug>`:
 
 ```
 claude --name refine-pr-<slug> "/refine-pr-review <output-dir>/<slug>.PR-REVIEW.md"
 ```
 
-Then offer the alternative — clearing the current session instead (vendor-agnostic — `/clear` below
-is only the example; use the clear command of the agent tool in use):
+Then offer the alternative — clearing the current session instead (vendor-agnostic — `/clear`
+below is only the example; use the clear command of the agent tool in use):
 
 OR /clear and run:
 
