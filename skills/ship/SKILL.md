@@ -134,7 +134,7 @@ Review the diff for structural issues that tests don't catch.
 
 9. **If no issues found:** Output `Pre-Landing Review: No issues found.` and continue.
 
-Save the review output — it goes into the PR body in Step 8.
+Save any findings — they go into the PR body in Step 8. With no findings, the PR body gets no review section.
 
 ---
 
@@ -248,17 +248,41 @@ Build the title and body once, then pass them to whichever path applies:
 - **Body:**
 
 ```
+## Why
+<1-3 sentences: the problem or motivation behind the change>
+
 ## Summary
 <bullet points from CHANGELOG>
 
+## Steps to reproduce
+<UI changes only — see below; omit the whole section otherwise>
+
 ## Pre-Landing Review
-<findings from Step 3.5, or "No issues found.">
+<findings from Step 3.5 — omit the whole section if there are none>
 
 ## Test plan
 - [x] All tests pass (<detected suites>, 0 failures)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 ```
+
+**Why:** explain the reason the change exists, not what it does (that's the Summary).
+Infer it from the branch name, commit messages, linked ticket, and the diff. Don't ask
+the user; if the motivation really can't be inferred, write the best-supported reading
+and let the wording go-ahead catch it.
+
+**Steps to reproduce:** include only when the diff changes something a user sees or
+interacts with (components, views/templates, styles, copy, frontend routes). Skip it for
+backend-only, config, docs, and tooling changes. Write a short numbered list a reviewer
+can follow in the running app:
+1. Where to start (URL, account/role, required data or flags).
+2. What to click or enter.
+3. What they should see. For a bug fix, also say what they'd have seen before the fix.
+
+Derive the steps from the diff; don't invent screens or controls that aren't there.
+
+**Pre-Landing Review:** include the section only when Step 3.5 produced findings. If
+there were none, leave out the heading entirely.
 
 GitHub path:
 
@@ -274,10 +298,12 @@ Read the existing PR body (from the check above) and decide whether it needs cha
 
 - Replace the `## Pre-Landing Review` section with this run's findings (from Step 3.5).
   Resolved items are simply removed — do not mention that they were caught or fixed.
-  If this run found nothing, the section reads `No issues found.`
-- Rewrite the `## Summary` _only if_ the core functionality of the PR has materially
-  changed or been updated. DO NOT update it with references to feedback fixes, test or
-  comment updates, or minor structural changes.
+  If this run found nothing, delete the section, heading included.
+- Rewrite `## Why`, `## Summary`, and `## Steps to reproduce` _only if_ the core
+  functionality of the PR has materially changed or been updated. DO NOT update them with
+  references to feedback fixes, test or comment updates, or minor structural changes.
+  If the PR now touches UI and has no `## Steps to reproduce`, add it; if it no longer
+  does, remove it. If an older PR body lacks `## Why`, add it.
 
 If nothing needs to change, leave the body alone. Otherwise write the edited body back
 (keep the title unless the PR's type/summary no longer fits):
