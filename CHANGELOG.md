@@ -19,6 +19,9 @@
 
 ### Added
 
+- `/fresh-eyes-review` skill: hand a changeset to a reviewer with a clean context, without
+  the authoring session's reasoning, and relay every finding intact. `/self-review` already
+  loaded it, so it no longer needs a separate install.
 - `/verify-understanding` skill: a teach-back conversation over a `.TICKET-REVIEW.md` where
   you explain the feature in your own words and it probes and corrects from the review, then
   hands off `/refine-ticket` per ticket. Writes no files. `/review-ticket` already pointed at it.

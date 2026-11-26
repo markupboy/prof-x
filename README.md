@@ -31,6 +31,7 @@ consistent agent behavior.
 | `/dependency-bumps` | Dependency steward     | Triage open Renovate / Dependabot PRs against how the repo uses each dependency, then merge the safe ones in sequence on green CI |
 | `/handover`        | Author                  | Package a finished change as a reviewer-facing PR description / handover doc           |
 | `/self-review`     | Author as maintainer    | Review your own changeset until merge-ready and write a compact report proving it      |
+| `/fresh-eyes-review` | Fresh reviewer        | Hand a changeset to a reviewer with a clean context so it catches what the author's session reads past; `/self-review` runs it |
 | `/squash-description-fix` | Author           | Clean up a GitHub auto-generated squash-merge message: drop PR-internal commits, collapse co-authors, make it readable |
 | `/ship`            | Release engineer        | Sync main, run test, push, open a draft PR. For a ready branch, not for deciding what to build |
 | `/browse`          | QA / dogfooding         | Drive headless Chromium via `playwright-cli` — navigate, interact, assert, diff, screenshot |
@@ -56,7 +57,7 @@ Me and only me, really. I have no intention of this being used in its entirety e
 
 ## Installation
 
-> Install prof-x: run `git clone https://github.com/markupboy/prof-x.git ~/.claude/skills/prof-x && cd ~/.claude/skills/prof-x && ./setup` (this also installs the `pr-review-toolkit` plugin that `/pr-review` depends on — see [Requirements](#requirements)) then add a "prof-x" section to CLAUDE.md that lists the available skills: /spec, /fetch-ticket, /review-ticket, /verify-understanding, /refine-ticket, /create-implementation-plan, /execute-plan, /implement, /diagnose, /start-vibing, /review, /pr-review, /draft-pr-review, /fetch-pr-review, /refine-pr-review, /pr-feedback, /dependency-bumps, /handover, /self-review, /squash-description-fix, /ship, /browse, /testing-gaps, /create-manual-test-instructions, /memory-doctor, /context-checkup, /use-conversational-language.
+> Install prof-x: run `git clone https://github.com/markupboy/prof-x.git ~/.claude/skills/prof-x && cd ~/.claude/skills/prof-x && ./setup` (this also installs the `pr-review-toolkit` plugin that `/pr-review` depends on — see [Requirements](#requirements)) then add a "prof-x" section to CLAUDE.md that lists the available skills: /spec, /fetch-ticket, /review-ticket, /verify-understanding, /refine-ticket, /create-implementation-plan, /execute-plan, /implement, /diagnose, /start-vibing, /review, /pr-review, /draft-pr-review, /fetch-pr-review, /refine-pr-review, /pr-feedback, /dependency-bumps, /handover, /self-review, /fresh-eyes-review, /squash-description-fix, /ship, /browse, /testing-gaps, /create-manual-test-instructions, /memory-doctor, /context-checkup, /use-conversational-language.
 
 ### What gets installed
 
@@ -90,9 +91,8 @@ Most skills only need `git` plus the host CLIs (`gh` for GitHub, `tea` for Gitea
 
 `/dependency-bumps` picks `gh` or `tea` from the current repo's `origin` remote and stops without it. It is read-only until you choose which PRs to merge; then it updates each branch on the forge, waits for required CI, and squash-merges, one PR at a time. It never force-pushes, bypasses checks, or merges a PR it did not judge safe.
 
-`/self-review` and `/memory-doctor` each hand part of their work to a skill that prof-x does not ship, so install both separately:
+`/memory-doctor` hands part of its work to a skill that prof-x does not ship, so install it separately:
 
-- **`fresh-eyes-review`.** `/self-review` loads it to run the fresh-context review pass.
 - **`self-improve`.** `/memory-doctor` routes each relocation write through it, and `/refine-pr-review` uses it to persist lessons when it's installed.
 
 `/pr-review` has two extra dependencies:

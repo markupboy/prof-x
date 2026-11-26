@@ -24,6 +24,7 @@ prof-x/
 │   ├── dependency-bumps/ # /dependency-bumps (triage Renovate/Dependabot PRs → merge the safe ones in sequence)
 │   ├── handover/         # /handover (package a finished change for review)
 │   ├── self-review/      # /self-review (author-side merge-ready review + report)
+│   ├── fresh-eyes-review/ # /fresh-eyes-review (fresh-context reviewer pass over a changeset; used by /self-review)
 │   ├── squash-description-fix/ # /squash-description-fix (clean a GitHub auto-generated squash message)
 │   ├── ship/             # /ship (release workflow)
 │   ├── browse/           # /browse (Playwright-cli QA / dogfooding browser)
