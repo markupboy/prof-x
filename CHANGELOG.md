@@ -19,6 +19,9 @@
 
 ### Added
 
+- `/verify-understanding` skill: a teach-back conversation over a `.TICKET-REVIEW.md` where
+  you explain the feature in your own words and it probes and corrects from the review, then
+  hands off `/refine-ticket` per ticket. Writes no files. `/review-ticket` already pointed at it.
 - `/diagnose` skill: take a Linear support ticket to a verdict by validating it against the
   code and replicating with the user when needed; a confirmed defect flows through requirements,
   an approved plan, and execute-plan.

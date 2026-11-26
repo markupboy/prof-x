@@ -8,6 +8,7 @@ prof-x/
 │   ├── spec/             # /spec (interrogate intent → file a Linear issue)
 │   ├── fetch-ticket/     # /fetch-ticket (tracker issue → .TICKET.md)
 │   ├── review-ticket/    # /review-ticket (pre-pickup triage → .TICKET-REVIEW.md)
+│   ├── verify-understanding/ # /verify-understanding (teach-back over a .TICKET-REVIEW.md before implementing)
 │   ├── refine-ticket/    # /refine-ticket (ticket/idea → verified REQUIREMENTS)
 │   ├── create-implementation-plan/ # /create-implementation-plan (REQUIREMENTS → PLAN.md)
 │   ├── execute-plan/     # /execute-plan (PLAN.md → implement + validate)
