@@ -19,6 +19,9 @@
 
 ### Added
 
+- `/extract-pr-review-rules` skill: mine the conventions a repo's reviewers enforce in inline PR
+  comments, triage them with you, and write the keepers into the project's topic docs through
+  `/self-improve`. A checkpoint file lets later runs fetch only newer comments.
 - `/self-improve` skill: turn a correction into a durable edit to the skill, doc or check that
   should have steered the agent, applied only on your approval (or up front with `autoaccept`).
   `/memory-doctor` and `/refine-pr-review` used it as an external install; prof-x ships it now.

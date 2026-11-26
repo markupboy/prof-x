@@ -20,6 +20,7 @@ prof-x/
 │   ├── draft-pr-review/ # /draft-pr-review (pr-review output → pending GitHub review)
 │   ├── fetch-pr-review/  # /fetch-pr-review (capture PR comments → .PR-REVIEW.md)
 │   ├── refine-pr-review/ # /refine-pr-review (triage a fetched PR-REVIEW → replies + REQUIREMENTS)
+│   ├── extract-pr-review-rules/ # /extract-pr-review-rules (reviewer comments → project topic-doc rules via self-improve)
 │   ├── pr-feedback/      # /pr-feedback (validate a PR review thread → proceed / clarify / push back)
 │   ├── dependency-bumps/ # /dependency-bumps (triage Renovate/Dependabot PRs → merge the safe ones in sequence)
 │   ├── handover/         # /handover (package a finished change for review)
