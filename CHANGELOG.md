@@ -19,6 +19,13 @@
 
 ### Added
 
+- `/self-improve` skill: turn a correction into a durable edit to the skill, doc or check that
+  should have steered the agent, applied only on your approval (or up front with `autoaccept`).
+  `/memory-doctor` and `/refine-pr-review` used it as an external install; prof-x ships it now.
+- `/compact-skill-creator` and `/compact-docs-writer` skills: write or refine a skill or an
+  agent-read doc in the least text that keeps every rule, shown as a diff and applied on approval.
+  `/self-improve` routes its edits through them. Each ships a check script for line length,
+  links and frontmatter.
 - `/explain-in-plain-language` skill: wording rules for explanations, questions, and
   documents a human reads, so a fluent but often non-native reader understands them on the
   first read. Covers wording only; content and voice stay with the caller.

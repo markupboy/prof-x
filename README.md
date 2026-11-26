@@ -40,6 +40,9 @@ consistent agent behavior.
 | `/memory-doctor`   | Housekeeping            | Drain project agent-memory: relocate each block into a user-controlled home or archive it |
 | `/context-checkup` | Housekeeping            | Measure what auto-loads into session context and rank reversible trims by tokens saved |
 | `/use-conversational-language` | Copy editor | Write human-facing text in a concise, natural voice without changing what it says |
+| `/self-improve`    | Housekeeping            | Turn a correction you gave the agent into a lasting edit to the skill, doc or check that should have caught it; applies only on your approval |
+| `/compact-skill-creator` | Editor | Create or refine a skill so it carries all its rules in the least text; `/self-improve` routes skill edits through it |
+| `/compact-docs-writer` | Editor | Rewrite an agent-read doc in the least text without losing a rule, shown as a diff with a measured word count; `/self-improve` routes doc edits through it |
 | `/explain-in-plain-language` | Explainer | Word explanations, questions, and human-read documents so a fluent, often non-native reader gets them on the first read |
 
 ### Included rules
@@ -58,7 +61,7 @@ Me and only me, really. I have no intention of this being used in its entirety e
 
 ## Installation
 
-> Install prof-x: run `git clone https://github.com/markupboy/prof-x.git ~/.claude/skills/prof-x && cd ~/.claude/skills/prof-x && ./setup` (this also installs the `pr-review-toolkit` plugin that `/pr-review` depends on — see [Requirements](#requirements)) then add a "prof-x" section to CLAUDE.md that lists the available skills: /spec, /fetch-ticket, /review-ticket, /verify-understanding, /refine-ticket, /create-implementation-plan, /execute-plan, /implement, /diagnose, /start-vibing, /review, /pr-review, /draft-pr-review, /fetch-pr-review, /refine-pr-review, /pr-feedback, /dependency-bumps, /handover, /self-review, /fresh-eyes-review, /squash-description-fix, /ship, /browse, /testing-gaps, /create-manual-test-instructions, /memory-doctor, /context-checkup, /use-conversational-language, /explain-in-plain-language.
+> Install prof-x: run `git clone https://github.com/markupboy/prof-x.git ~/.claude/skills/prof-x && cd ~/.claude/skills/prof-x && ./setup` (this also installs the `pr-review-toolkit` plugin that `/pr-review` depends on — see [Requirements](#requirements)) then add a "prof-x" section to CLAUDE.md that lists the available skills: /spec, /fetch-ticket, /review-ticket, /verify-understanding, /refine-ticket, /create-implementation-plan, /execute-plan, /implement, /diagnose, /start-vibing, /review, /pr-review, /draft-pr-review, /fetch-pr-review, /refine-pr-review, /pr-feedback, /dependency-bumps, /handover, /self-review, /fresh-eyes-review, /squash-description-fix, /ship, /browse, /testing-gaps, /create-manual-test-instructions, /memory-doctor, /context-checkup, /self-improve, /compact-skill-creator, /compact-docs-writer, /use-conversational-language, /explain-in-plain-language.
 
 ### What gets installed
 
@@ -91,10 +94,6 @@ Most skills only need `git` plus the host CLIs (`gh` for GitHub, `tea` for Gitea
 - **`gh` (required).** The feedback thread and PR context come from `gh api` (REST + GraphQL) — there is no Gitea path. Clarifying questions and push-back drafts are produced in the session for the author to post themselves; the skill never replies to a thread on its own initiative, but it may post a user-confirmed reply when explicitly asked. Resolving threads or any other mutation stays off-limits.
 
 `/dependency-bumps` picks `gh` or `tea` from the current repo's `origin` remote and stops without it. It is read-only until you choose which PRs to merge; then it updates each branch on the forge, waits for required CI, and squash-merges, one PR at a time. It never force-pushes, bypasses checks, or merges a PR it did not judge safe.
-
-`/memory-doctor` hands part of its work to a skill that prof-x does not ship, so install it separately:
-
-- **`self-improve`.** `/memory-doctor` routes each relocation write through it, and `/refine-pr-review` uses it to persist lessons when it's installed.
 
 `/pr-review` has two extra dependencies:
 

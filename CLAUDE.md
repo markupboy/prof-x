@@ -32,6 +32,9 @@ prof-x/
 │   ├── create-manual-test-instructions/ # /create-manual-test-instructions (ticket → .MANUAL-TEST.md)
 │   ├── memory-doctor/    # /memory-doctor (drain/relocate project agent-memory)
 │   ├── context-checkup/  # /context-checkup (audit auto-loaded startup context → ranked trims)
+│   ├── self-improve/     # /self-improve (correction → approved edit to the governing skill, doc or check)
+│   ├── compact-skill-creator/ # /compact-skill-creator + scripts/check-skill.sh (lean SKILL.md authoring)
+│   ├── compact-docs-writer/ # /compact-docs-writer + scripts/check-doc.sh (lean agent-read docs)
 │   ├── use-conversational-language/ # /use-conversational-language (natural voice for human-facing text)
 │   └── explain-in-plain-language/ # /explain-in-plain-language (first-read clarity for explanations and human-read docs)
 ├── rules/            # always-on agent rules
