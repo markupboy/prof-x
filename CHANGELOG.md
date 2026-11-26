@@ -19,6 +19,9 @@
 
 ### Added
 
+- `/explain-in-plain-language` skill: wording rules for explanations, questions, and
+  documents a human reads, so a fluent but often non-native reader understands them on the
+  first read. Covers wording only; content and voice stay with the caller.
 - `/fresh-eyes-review` skill: hand a changeset to a reviewer with a clean context, without
   the authoring session's reasoning, and relay every finding intact. `/self-review` already
   loaded it, so it no longer needs a separate install.

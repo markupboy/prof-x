@@ -32,7 +32,8 @@ prof-x/
 │   ├── create-manual-test-instructions/ # /create-manual-test-instructions (ticket → .MANUAL-TEST.md)
 │   ├── memory-doctor/    # /memory-doctor (drain/relocate project agent-memory)
 │   ├── context-checkup/  # /context-checkup (audit auto-loaded startup context → ranked trims)
-│   └── use-conversational-language/ # /use-conversational-language (natural voice for human-facing text)
+│   ├── use-conversational-language/ # /use-conversational-language (natural voice for human-facing text)
+│   └── explain-in-plain-language/ # /explain-in-plain-language (first-read clarity for explanations and human-read docs)
 ├── rules/            # always-on agent rules
 │   ├── git-read-only-by-default.md # require explicit approval for Git writes
 │   ├── no-nonsense-comments.md # durable, context-free code comments
