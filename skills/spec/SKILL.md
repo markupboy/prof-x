@@ -436,12 +436,6 @@ Add these sections after `Current behavior (research)`:
 
 ## Handoff
 
-- **Before `/spec`:** if the user is still deciding *whether* to build something —
-  the problem isn't framed, the outcome isn't agreed — route them to
-  `/plan-prod-review` first. `/spec` is for work that has already passed the
-  "is this worth building" bar.
-- **After `/spec`:** if the spec carries architectural or design risk that needs
-  review before implementation starts, suggest `/plan-eng-review`.
 - **The `/spec` → `/ship` loop:** name the branch `SCR-NNN-…` so Linear
   auto-links it to the ticket; `/pr-review` reads the ticket's acceptance
   criteria and scores the PR against them; the eventual PR can include

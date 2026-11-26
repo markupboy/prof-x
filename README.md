@@ -21,8 +21,6 @@ consistent agent behavior.
 | `/implement`       | Orchestrator            | Isolated hops: fetch → review → refine → plan, pause, then execute-plan (shared rules in `implement/pipeline.md`) |
 | `/diagnose`        | Support engineer        | Validate a Linear support ticket against the code, replicate with you if needed, then plan the fix for approval and execute it |
 | `/start-vibing`    | Staff engineer          | Idea → running app on the canonical stack, with one feature working end to end          |
-| `/plan-prod-review` | CPO / staff PM          | Evaluate the problem, align on the outcome, prep for breakdown and handoff             |
-| `/plan-eng-review` | Eng manager / Tech lead | Lock in architecture, data flow, diagrams, edge cases, and tests                       |
 | `/review`          | Paranoid staff engineer | Find the bugs that pass CI but blow up in production. Not a style nitpick pass         |
 | `/pr-review`       | Paranoid staff engineer | Review a PR or branch, never posting. Under 400 changed lines: a light local pass with pasteable comments. 400+: a full, ticket-aware review saved to `pr_reviews/`. Force a depth with `light`, `full`, or `pedantic` |
 | `/draft-pr-review` | Pair reviewer           | Turn light `/pr-review` output or a saved full `/pr-review` file into a pending GitHub review with inline comments, a summary, and a suggested verdict; never submits |
@@ -57,7 +55,7 @@ Me and only me, really. I have no intention of this being used in its entirety e
 
 ## Installation
 
-> Install prof-x: run `git clone https://github.com/markupboy/prof-x.git ~/.claude/skills/prof-x && cd ~/.claude/skills/prof-x && ./setup` (this also installs the `pr-review-toolkit` plugin that `/pr-review` depends on — see [Requirements](#requirements)) then add a "prof-x" section to CLAUDE.md that lists the available skills: /spec, /fetch-ticket, /review-ticket, /refine-ticket, /create-implementation-plan, /execute-plan, /implement, /diagnose, /start-vibing, /plan-prod-review, /plan-eng-review, /review, /pr-review, /draft-pr-review, /fetch-pr-review, /refine-pr-review, /pr-feedback, /dependency-bumps, /handover, /self-review, /squash-description-fix, /ship, /browse, /testing-gaps, /create-manual-test-instructions, /memory-doctor, /context-checkup, /use-conversational-language.
+> Install prof-x: run `git clone https://github.com/markupboy/prof-x.git ~/.claude/skills/prof-x && cd ~/.claude/skills/prof-x && ./setup` (this also installs the `pr-review-toolkit` plugin that `/pr-review` depends on — see [Requirements](#requirements)) then add a "prof-x" section to CLAUDE.md that lists the available skills: /spec, /fetch-ticket, /review-ticket, /refine-ticket, /create-implementation-plan, /execute-plan, /implement, /diagnose, /start-vibing, /review, /pr-review, /draft-pr-review, /fetch-pr-review, /refine-pr-review, /pr-feedback, /dependency-bumps, /handover, /self-review, /squash-description-fix, /ship, /browse, /testing-gaps, /create-manual-test-instructions, /memory-doctor, /context-checkup, /use-conversational-language.
 
 ### What gets installed
 

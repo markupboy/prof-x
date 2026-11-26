@@ -263,12 +263,8 @@ drawn from Phase 1 answer 4. End on momentum, not a checklist.
 
 ## Handoff
 
-- **Before `/start-vibing`:** if the user is still deciding *whether* this is worth
-  building — the problem isn't framed, the shape keeps moving — route them to
-  `/plan-prod-review` first. This skill is for an idea that has already cleared that bar.
 - **After the scaffold:** `/spec` for feature two, so the second thing built gets the
-  same rigor as the first. `/plan-eng-review` if the shape carries architecture risk
-  worth locking before more code lands on it.
+  same rigor as the first.
 - **To see it:** `/browse` against the running dev server — dogfood the slice and
   screenshot it before writing anything else.
 - **To land it:** `/review` on the diff, then `/ship` for the first PR.

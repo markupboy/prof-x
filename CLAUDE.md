@@ -14,8 +14,6 @@ prof-x/
 │   ├── implement/        # /implement (isolated fetch → review → refine → plan → execute)
 │   ├── diagnose/         # /diagnose (support ticket → validate/replicate → fix plan → execute)
 │   ├── start-vibing/     # /start-vibing (idea → running app) + stack-app.md, stack-service.md
-│   ├── plan-prod-review/ # /plan-prod-review (CPO / staff PM plan review)
-│   ├── plan-eng-review/  # /plan-eng-review (eng manager / tech lead plan review)
 │   ├── review/           # /review + checklist.md (pre-landing review)
 │   ├── pr-review/        # /pr-review (light <400 lines, else full via pr-review-toolkit; light|full|pedantic override)
 │   ├── draft-pr-review/ # /draft-pr-review (pr-review output → pending GitHub review)

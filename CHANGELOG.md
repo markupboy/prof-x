@@ -66,7 +66,8 @@
 
 ### Removed
 
-- Unused skills: `/investigate`, `/pr-review-canvas`, `/pr-review-interactive`,
+- Unused skills: `/investigate`, `/plan-eng-review`, `/plan-prod-review`,
+  `/pr-review-canvas`, `/pr-review-interactive`,
   `/retro`, `/verify-this`.
 
 ### Changed
