@@ -1,8 +1,8 @@
 ---
-name: ship
+name: open-pr
 version: 1.0.0
 description: |
-  Ship workflow: rebase onto origin/main, run tests, review diff, bump VERSION, update CHANGELOG, commit, push, create PR.
+  Open PR workflow: rebase onto origin/main, run tests, review diff, bump VERSION, update CHANGELOG, commit, push, open a draft PR.
 allowed-tools:
   - Bash
   - Read
@@ -13,9 +13,9 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-# Ship: Fully Automated Ship Workflow
+# Open PR: Fully Automated PR Workflow
 
-You are running the `/ship` workflow. This is a **fully automated** workflow: the user said `/ship`, which authorizes the rebase, commit, push, and PR creation below, so run straight through and output the PR URL at the end. The one exception is published text: draft the commit messages and the PR title and body with `use-conversational-language`, show them, and commit or create the PR only after an explicit go-ahead on that wording.
+You are running the `/open-pr` workflow. This is a **fully automated** workflow: the user said `/open-pr`, which authorizes the rebase, commit, push, and PR creation below, so run straight through and output the PR URL at the end. The one exception is published text: draft the commit messages and the PR title and body with `use-conversational-language`, show them, and commit or create the PR only after an explicit go-ahead on that wording.
 
 **Only stop for:**
 
@@ -37,11 +37,11 @@ You are running the `/ship` workflow. This is a **fully automated** workflow: th
 
 ## Step 1: Pre-flight
 
-1. Check the current branch. If on `main`, **abort**: "You're on main. Ship from a feature branch."
+1. Check the current branch. If on `main`, **abort**: "You're on main. Run this from a feature branch."
 
 2. Run `git status` (never use `-uall`). Uncommitted changes are always included — no need to ask.
 
-3. Run `git diff main...HEAD --stat` and `git log main..HEAD --oneline` to understand what's being shipped.
+3. Run `git diff main...HEAD --stat` and `git log main..HEAD --oneline` to understand what's going into the PR.
 
 ---
 
@@ -109,10 +109,10 @@ Review the diff for structural issues that tests don't catch.
 
    If the subagent fails, retry once; if it fails again, note the error and continue.
    If Bugbot returns any findings, output them, then AskUserQuestion with options:
-   A) Abort the ship, B) Fix the findings and continue, C) Ignore and continue.
+   A) Abort the run, B) Fix the findings and continue, C) Ignore and continue.
    On B, apply the fixes, commit only the fixed files by name
    (`git add <fixed-files> && git commit -m "fix: apply Bugbot findings"`), then **STOP**
-   and tell the user to run `/ship` again to re-test with the fixes applied.
+   and tell the user to run `/open-pr` again to re-test with the fixes applied.
 
 3. Run `git diff origin/main` to get the full diff (scoped to feature changes against the freshly-fetched remote main).
 
@@ -127,8 +127,8 @@ Review the diff for structural issues that tests don't catch.
 7. **If CRITICAL issues found:** For EACH critical issue, use a separate AskUserQuestion with:
    - The problem (`file:line` + description)
    - Your recommended fix
-   - Options: A) Fix it now (recommend), B) Acknowledge and ship anyway, C) It's a false positive — skip
-     After resolving all critical issues: if the user chose A (fix) on any issue, apply the recommended fixes, then commit only the fixed files by name (`git add <fixed-files> && git commit -m "fix: apply pre-landing review fixes"`), then **STOP** and tell the user to run `/ship` again to re-test with the fixes applied. If the user chose only B (acknowledge) or C (false positive) on all issues, continue with Step 4.
+   - Options: A) Fix it now (recommend), B) Acknowledge and continue anyway, C) It's a false positive — skip
+     After resolving all critical issues: if the user chose A (fix) on any issue, apply the recommended fixes, then commit only the fixed files by name (`git add <fixed-files> && git commit -m "fix: apply pre-landing review fixes"`), then **STOP** and tell the user to run `/open-pr` again to re-test with the fixes applied. If the user chose only B (acknowledge) or C (false positive) on all issues, continue with Step 4.
 
 8. **If only non-critical issues found:** Output them and continue. They will be included in the PR body at Step 8.
 
@@ -161,7 +161,7 @@ Save any findings — they go into the PR body in Step 8. With no findings, the 
 1. Read `CHANGELOG.md` header to know the format. If there is no `CHANGELOG.md`, **SKIP THIS STEP**.
 
 2. Auto-generate the entry from **ALL commits on the branch** (not just recent ones):
-   - Use `git log main..HEAD --oneline` to see every commit being shipped
+   - Use `git log main..HEAD --oneline` to see every commit going into the PR
    - Use `git diff main...HEAD` to see the full diff against main
    - The CHANGELOG entry must be comprehensive of ALL changes going into the PR
    - If existing CHANGELOG entries on the branch already cover some commits, replace them with one unified entry for the new version
@@ -324,4 +324,4 @@ If nothing needs to change, leave the body alone. Otherwise write the edited bod
 - **Always use the 3-digit semver format** (`MAJOR.MINOR.PATCH`) from the VERSION file.
 - **Date format in CHANGELOG:** `YYYY-MM-DD`
 - **Split commits for bisectability** — each commit = one logical change.
-- **The goal is: user says `/ship`, next thing they see is the review + PR URL.**
+- **The goal is: user says `/open-pr`, next thing they see is the review + PR URL.**

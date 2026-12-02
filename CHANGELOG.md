@@ -4,6 +4,8 @@
 
 ### Changed
 
+- `/ship` is renamed to `/open-pr`, because Claude Code now has a built-in `/ship`. Re-run
+  `./setup` to relink it.
 - `/fetch-ticket` and `/fetch-pr-review` now continue after the fetch by launching the later
   phases as isolated subagents, serially, instead of asking you to `/clear` and paste a launch
   command. `/fetch-ticket` runs refine → plan → approval gate → execute-plan;

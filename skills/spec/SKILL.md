@@ -436,7 +436,7 @@ Add these sections after `Current behavior (research)`:
 
 ## Handoff
 
-- **The `/spec` → `/ship` loop:** name the branch `SCR-NNN-…` so Linear
+- **The `/spec` → `/open-pr` loop:** name the branch `SCR-NNN-…` so Linear
   auto-links it to the ticket; `/pr-review` reads the ticket's acceptance
   criteria and scores the PR against them; the eventual PR can include
   `Closes SCR-NNN` so merging closes the ticket.

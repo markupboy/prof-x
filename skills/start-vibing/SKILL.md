@@ -267,4 +267,4 @@ drawn from Phase 1 answer 4. End on momentum, not a checklist.
   same rigor as the first.
 - **To see it:** `/browse` against the running dev server — dogfood the slice and
   screenshot it before writing anything else.
-- **To land it:** `/review` on the diff, then `/ship` for the first PR.
+- **To land it:** `/review` on the diff, then `/open-pr` for the first PR.

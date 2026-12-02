@@ -8,7 +8,7 @@ The checklist has a **language-agnostic core** plus **stack-specific layers** (R
 
 **Two-pass review:**
 
-- **Pass 1 (CRITICAL):** Run the CRITICAL core items plus the CRITICAL items of any applicable stack layer first. These can block `/ship`.
+- **Pass 1 (CRITICAL):** Run the CRITICAL core items plus the CRITICAL items of any applicable stack layer first. These can block `/open-pr`.
 - **Pass 2 (INFORMATIONAL):** Run all remaining categories. These are included in the PR body but do not block.
 
 **Output format:**
@@ -16,7 +16,7 @@ The checklist has a **language-agnostic core** plus **stack-specific layers** (R
 ```
 Pre-Landing Review: N issues (X critical, Y informational)
 
-**CRITICAL** (blocking /ship):
+**CRITICAL** (blocking /open-pr):
 - [file:line] Problem description
   Fix: suggested fix
 
@@ -126,7 +126,7 @@ Be terse. For each issue: one line describing the problem, one line with the fix
 ## Gate Classification
 
 ```
-CRITICAL (blocks /ship):                INFORMATIONAL (in PR body):
+CRITICAL (blocks /open-pr):             INFORMATIONAL (in PR body):
 Core:                                   Core:
 ├─ SQL injection                        ├─ Conditional Side Effects
 ├─ TOCTOU races                         ├─ Magic Numbers & String Coupling

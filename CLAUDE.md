@@ -27,7 +27,7 @@ prof-x/
 │   ├── self-review/      # /self-review (author-side merge-ready review + report)
 │   ├── fresh-eyes-review/ # /fresh-eyes-review (fresh-context reviewer pass over a changeset; used by /self-review)
 │   ├── squash-description-fix/ # /squash-description-fix (clean a GitHub auto-generated squash message)
-│   ├── ship/             # /ship (release workflow)
+│   ├── open-pr/          # /open-pr (release workflow → draft PR)
 │   ├── browse/           # /browse (Playwright-cli QA / dogfooding browser)
 │   ├── testing-gaps/     # /testing-gaps (find untested behaviors in a diff, ranked, with test cases)
 │   ├── create-manual-test-instructions/ # /create-manual-test-instructions (ticket → .MANUAL-TEST.md)
@@ -47,7 +47,7 @@ prof-x/
 ├── setup             # registers skills and rules (Claude Code + Cursor) + installs pr-review-toolkit
 ├── README.md
 ├── CHANGELOG.md
-├── VERSION           # 3-digit semver, bumped by /ship
+├── VERSION           # 3-digit semver, bumped by /open-pr
 └── LICENSE
 ```
 
