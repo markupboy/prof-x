@@ -11,7 +11,7 @@ Defines only the **voice**, how to word text a human should read as if a person 
 content: each caller keeps its own rules for what to say (evidence bars, scope, structure).
 Apply the baseline always, plus the section matching the situation. Sections are collections of
 rules and examples, not silos: whatever fits the text at hand applies, from any section.
-Bans ("no …", "never …") are hard rules; everything else is a tip, and quoted snippets ("wdyt")
+Bans ("no …", "never …") are hard rules; everything else is a tip, and quoted snippets
 are examples, never required wording.
 
 ## Baseline
@@ -76,7 +76,7 @@ backticks where they render (e.g. GitHub PR comments), never where they'd show l
 
 - Accepting: a short acknowledgment is the whole reply ("Fixed.", "Done.", "Good catch, thanks.").
 - Pushing back: the reason in one or two plain sentences, then leave the door open ("I'd keep this
-  as is because X, wdyt?", "Happy to change it if you feel strongly.").
+  as is because X, what do you think?", "Happy to change it if you feel strongly.").
 - Partial: what you did and what you kept and why ("Extracted the helper, kept the name since it
   matches Y.").
 - Concede what's right before defending what you keep; never rebut point by point.
