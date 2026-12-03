@@ -21,6 +21,8 @@
 
 ### Added
 
+- `/rebase-from-main` skill: fetch the latest upstream main, rebase the current branch onto it,
+  resolve conflicts, then ask before pushing with `--force-with-lease`.
 - `/extract-pr-review-rules` skill: mine the conventions a repo's reviewers enforce in inline PR
   comments, triage them with you, and write the keepers into the project's topic docs through
   `/self-improve`. A checkpoint file lets later runs fetch only newer comments.
