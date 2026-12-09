@@ -65,7 +65,8 @@ and an optional **Suggested comment** in a fenced block.
 - A finding with only an explanation (no Suggested comment) needs a body. Draft one in a
   reviewer's voice: actually invoke **/use-conversational-language** and follow it; reciting its
   rules from memory does not count. The explanation is a note to the user, never paste it as is.
-- `Looks good, no comments.` means an empty comment list. Skip to step 4.
+- `Looks good, no comments.` means an empty comment list. Skip to step 4 (the verdict is still
+  required).
 - Keep the review's order (diff order).
 
 ### 2b. `/pr-review` file
@@ -85,7 +86,7 @@ Each finding is a `## [#N] **Title**` block with `**Severity:**`, `**Status:**`,
   multi-select `AskUserQuestion` listing every OPEN finding as `[#N] Severity · path:line · Title`,
   with Critical and Important pre-selected and Suggestion unselected. Only the chosen findings go
   on; count the rest as deselected for the report. Nothing chosen, or no OPEN findings, means an
-  empty comment list: skip to step 4.
+  empty comment list: skip to step 4 (the verdict is still required).
 - The file is ordered by severity. Reorder to diff order: the file's position in the PR files list
   (step 3.3), then ascending line.
 
@@ -118,8 +119,9 @@ cover. Don't restate each comment, don't describe what the PR does, and don't si
 grounded in the findings; no praise or opinions the review didn't support. For a `/pr-review`
 file, summarize only the selected findings.
 
-**Suggested verdict**, one of Approve / Comment / Request Changes, with a one-line reason. Judge
-only the findings going on the PR (for a `/pr-review` file, the selected ones):
+**Suggested verdict**, one of Approve / Comment / Request Changes, with a one-line reason. Always
+produce one, on every run that reaches step 4, including an empty comment list. Judge only the
+findings going on the PR (for a `/pr-review` file, the selected ones):
 
 - **Request Changes**: any finding that names a demonstrable bug or a documented-rule breach. For a
   `/pr-review` file: any selected Critical or Important finding.
@@ -181,7 +183,9 @@ Short and plain:
   was drafted without opening GitHub.
 - Number of inline comments posted, and any findings folded into the summary or skipped. For a
   `/pr-review` file, also the number deselected and the number of DISMISSED/FIXED findings skipped.
-- The suggested verdict and reason. The user picks the verdict and submits in the GitHub UI.
+- **Suggested verdict**: always include it, as its own bold line, `**Suggested verdict: Approve |
+  Comment | Request Changes**`, plus the one-line reason. Never omit it, even when no comments were
+  posted. The user picks the verdict and submits in the GitHub UI.
 - In the Approve case, the summary text to post separately.
 
 ## 7. Offer to copy the summary
