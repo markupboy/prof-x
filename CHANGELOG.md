@@ -21,6 +21,9 @@
 
 ### Added
 
+- `/fix-ci` skill: diagnose why the current branch's PR fails CI, plan the fix for your approval,
+  then commit, push and watch CI until it passes. A failure after the push starts a new round that
+  needs your approval again, up to 3.
 - `/rebase-from-main` skill: fetch the latest upstream main, rebase the current branch onto it,
   resolve conflicts, then ask before pushing with `--force-with-lease`.
 - `/extract-pr-review-rules` skill: mine the conventions a repo's reviewers enforce in inline PR

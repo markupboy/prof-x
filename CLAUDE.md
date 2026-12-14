@@ -28,6 +28,7 @@ prof-x/
 │   ├── fresh-eyes-review/ # /fresh-eyes-review (fresh-context reviewer pass over a changeset; used by /self-review)
 │   ├── squash-description-fix/ # /squash-description-fix (clean a GitHub auto-generated squash message)
 │   ├── rebase-from-main/ # /rebase-from-main (rebase onto latest upstream main, fix conflicts, offer force-with-lease push)
+│   ├── fix-ci/           # /fix-ci (failing PR CI → diagnose → approved fix → push → watch until green)
 │   ├── open-pr/          # /open-pr (release workflow → draft PR)
 │   ├── browse/           # /browse (Playwright-cli QA / dogfooding browser)
 │   ├── testing-gaps/     # /testing-gaps (find untested behaviors in a diff, ranked, with test cases)
