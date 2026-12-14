@@ -29,6 +29,7 @@ prof-x/
 │   ├── squash-description-fix/ # /squash-description-fix (clean a GitHub auto-generated squash message)
 │   ├── rebase-from-main/ # /rebase-from-main (rebase onto latest upstream main, fix conflicts, offer force-with-lease push)
 │   ├── fix-ci/           # /fix-ci (failing PR CI → diagnose → approved fix → push → watch until green)
+│   ├── babysit-pr/       # /babysit-pr (watch a PR → fix conflicts, CI, review feedback → ready to merge)
 │   ├── open-pr/          # /open-pr (release workflow → draft PR)
 │   ├── browse/           # /browse (Playwright-cli QA / dogfooding browser)
 │   ├── testing-gaps/     # /testing-gaps (find untested behaviors in a diff, ranked, with test cases)

@@ -36,6 +36,7 @@ consistent agent behavior.
 | `/squash-description-fix` | Author           | Clean up a GitHub auto-generated squash-merge message: drop PR-internal commits, collapse co-authors, make it readable |
 | `/rebase-from-main` | Author                 | Rebase the current branch onto the latest upstream main, resolve conflicts, then offer a force push with lease |
 | `/fix-ci`          | Author                  | Diagnose why the current branch's PR fails CI, plan the fix for your approval, push it, then watch CI until it passes |
+| `/babysit-pr`      | Author                  | Watch your PR and fix CI failures, review feedback and merge conflicts on its own branch until it's ready to merge |
 | `/open-pr`         | Release engineer        | Sync main, run test, push, open a draft PR. For a ready branch, not for deciding what to build |
 | `/browse`          | QA / dogfooding         | Drive headless Chromium via `playwright-cli` — navigate, interact, assert, diff, screenshot |
 | `/testing-gaps`    | QA lead                 | Find the behaviors a change leaves untested, ranked by blast radius, each with a concrete test case |
@@ -64,7 +65,7 @@ Me and only me, really. I have no intention of this being used in its entirety e
 
 ## Installation
 
-> Install prof-x: run `git clone https://github.com/markupboy/prof-x.git ~/.claude/skills/prof-x && cd ~/.claude/skills/prof-x && ./setup` (this also installs the `pr-review-toolkit` plugin that `/pr-review` depends on — see [Requirements](#requirements)) then add a "prof-x" section to CLAUDE.md that lists the available skills: /spec, /fetch-ticket, /review-ticket, /verify-understanding, /refine-ticket, /create-implementation-plan, /execute-plan, /implement, /diagnose, /start-vibing, /review, /pr-review, /draft-pr-review, /fetch-pr-review, /refine-pr-review, /extract-pr-review-rules, /pr-feedback, /dependency-bumps, /handover, /self-review, /fresh-eyes-review, /squash-description-fix, /rebase-from-main, /fix-ci, /open-pr, /browse, /testing-gaps, /create-manual-test-instructions, /memory-doctor, /context-checkup, /self-improve, /compact-skill-creator, /compact-docs-writer, /use-conversational-language, /explain-in-plain-language.
+> Install prof-x: run `git clone https://github.com/markupboy/prof-x.git ~/.claude/skills/prof-x && cd ~/.claude/skills/prof-x && ./setup` (this also installs the `pr-review-toolkit` plugin that `/pr-review` depends on — see [Requirements](#requirements)) then add a "prof-x" section to CLAUDE.md that lists the available skills: /spec, /fetch-ticket, /review-ticket, /verify-understanding, /refine-ticket, /create-implementation-plan, /execute-plan, /implement, /diagnose, /start-vibing, /review, /pr-review, /draft-pr-review, /fetch-pr-review, /refine-pr-review, /extract-pr-review-rules, /pr-feedback, /dependency-bumps, /handover, /self-review, /fresh-eyes-review, /squash-description-fix, /rebase-from-main, /fix-ci, /babysit-pr, /open-pr, /browse, /testing-gaps, /create-manual-test-instructions, /memory-doctor, /context-checkup, /self-improve, /compact-skill-creator, /compact-docs-writer, /use-conversational-language, /explain-in-plain-language.
 
 ### What gets installed
 
