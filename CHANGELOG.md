@@ -21,6 +21,9 @@
 
 ### Added
 
+- `/babysit-pr` skill: watch your PR and fix merge conflicts, CI failures and clear review
+  feedback on its own branch, pushing as it goes, for up to 5 rounds. It hands unclear or
+  subjective comments back to you, never posts replies and never merges.
 - `/fix-ci` skill: diagnose why the current branch's PR fails CI, plan the fix for your approval,
   then commit, push and watch CI until it passes. A failure after the push starts a new round that
   needs your approval again, up to 3.
